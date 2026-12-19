@@ -1,0 +1,72 @@
+/* Aurora Courier shell: the canvas is the whole stage; only the touch
+   buttons and the screen-reader status line live in the DOM. */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #27355e;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#touch-controls {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  #touch-controls {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0 0;
+    justify-content: space-between;
+    padding: 0 14px 118px;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .touch-cluster {
+    display: flex;
+    gap: 10px;
+    pointer-events: auto;
+  }
+
+  .touch-cluster button {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 217, 160, 0.65);
+    background: rgba(10, 26, 38, 0.55);
+    color: #ffeeda;
+    font-size: 15px;
+    font-weight: 700;
+    touch-action: none;
+  }
+
+  .touch-cluster button:active {
+    background: rgba(255, 180, 84, 0.75);
+    color: #10202e;
+  }
+}
