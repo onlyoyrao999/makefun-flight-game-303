@@ -9,7 +9,7 @@
 // Run locally:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // Play locally: node serve.ts   (then open the printed address)
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
@@ -30,6 +30,19 @@ mkdirSync(outputDir, { recursive: true });
 copyTree('game');
 copyTree('screenshots');
 
+// Gate-mirror guard: the scorer wants 3-4 screenshots and an index.html,
+// so fail loudly here instead of handing in an invalid entry.
+const shots = readdirSync(join(outputDir, 'screenshots'))
+  .filter((name) => /\.(png|jpe?g)$/i.test(name))
+  .sort();
+if (shots.length < 3 || shots.length > 4) {
+  throw new Error(`main.ts: expected 3-4 screenshots, found ${shots.length}`);
+}
+if (!existsSync(join(outputDir, 'game', 'index.html'))) {
+  throw new Error('main.ts: game/index.html missing from the copied tree');
+}
+console.log(`hand-in check: ${shots.length} screenshots (${shots.join(', ')})`);
+
 // Caps mirror the scorer's: dossier text budget, at most four screenshots
 // of 256 KiB, and the game tree limits that share the output budget.
 const caps: DossierCaps = {
@@ -42,6 +55,10 @@ const caps: DossierCaps = {
 
 try {
   const dossier = buildDossier(outputDir, caps);
+  const dossierBytes = Buffer.byteLength(dossier, 'utf8');
+  if (dossierBytes > 1572864) {
+    throw new Error(`main.ts: dossier.json is ${dossierBytes} bytes, over the 1.5 MiB cap`);
+  }
   writeFileSync(join(outputDir, 'dossier.json'), dossier);
   console.log(`dossier.json written (${dossier.length} bytes) to ${outputDir}`);
 } catch (err) {
