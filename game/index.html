@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Aurora Courier: Island Circuit</title>
+<meta name="description" content="Fly the dawn mail run between island strips: thread glowing rings, mind the fuel, grease every landing.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Aurora Courier: a flight game. Shift and Control for throttle, arrow keys to fly, G for gear, F for flaps."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+
+<div id="touch-controls" aria-hidden="true">
+  <div class="touch-cluster left">
+    <button id="touch-left" type="button">◀</button>
+    <button id="touch-right" type="button">▶</button>
+  </div>
+  <div class="touch-cluster right">
+    <button id="touch-up" type="button">▲</button>
+    <button id="touch-down" type="button">▼</button>
+    <button id="touch-throttle" type="button">THR+</button>
+    <button id="touch-brake" type="button">THR−</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
